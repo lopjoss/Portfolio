@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="page">
+        <nav>
+            Portfolio
+
+            <div>
+                <a href="../index.html#about">about</a>
+                <a href="../index.html#work">work</a>
+                <a href="../index.html#contact">contact</a>
+                <a href="https://github.com/lopjoss" target="_blank" rel="noopener noreferrer">github ↗</a>
+                <a href="https://devforum.roblox.com/u/lopjoss/summary" target="_blank" rel="noopener noreferrer">
+                    devforum ↗
+                </a>
+            </div>
+        </nav>
+
+        <header>
+            <h1 class="hero-title">Tame a Pet</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>About this project</h2>
+                <div class="about-text">
+                    <p>
+                        Tame a Pet is an open world collection game I'm developing on my own. You explore different
+                        worlds and use the items you find along the way to tame the rarest pets.
+                    </p>
+
+                    <p>
+                        I've been working on this game since the summer of 2025, with long breaks in between to work on
+                        side projects like <a href="hypertext.html">HyperText</a> and
+                        <a href="player-data-service.html">Player Data Service</a>. I originally built both for this
+                        game.
+                    </p>
+
+                    <p>
+                        Since starting this project, I've learned a lot about building full scale, production ready
+                        games. Which includes organizing dozens of independent systems by features / components,
+                        designing and creating complex, layered, and cross network systems, and handling developer
+                        product receipts and player data with care. I use a fully typed, object oriented programming
+                        approach to keep the code understandable, clean, and modular. I've also learned to create
+                        polished UI components in Figma and models in Blender.
+                    </p>
+
+                    <p>
+                        I created nearly everything in Tame a Pet myself, including its programming, environments,
+                        models and UI. I occasionally use AI for research, code reviews, debugging and small, repetitive
+                        tasks.
+                    </p>
+
+                    <div class="screenshot-grid">
+                        <a href="../tame-a-pet/01-pet-lineup.jpg"
+                            aria-label="View full size: Pet lineup with a rainbow seal, golden crab and rainbow queen bee">
+                            <img src="../tame-a-pet/01-pet-lineup.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/03-rainbow-queen-bee.jpg"
+                            aria-label="View full size: Rainbow queen bee in Tame a Pet">
+                            <img src="../tame-a-pet/03-rainbow-queen-bee.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/04-egg-shop.jpg" aria-label="View full size: Egg shop in Tame a Pet">
+                            <img src="../tame-a-pet/04-egg-shop.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/05-gear-shop.jpg" aria-label="View full size: Gear shop in Tame a Pet">
+                            <img src="../tame-a-pet/05-gear-shop.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Programming</h2>
+                <div class="about-text">
+                    <p>
+                        The programming and internal systems in Tame a Pet were pretty straightforward,
+                        but I did encounter some unique problems that required unusual and complicated
+                        solutions.
+                    </p>
+                    <p>
+                        One example was getting the pets to wander around the map. I wanted dozens of pets
+                        to be able to roam within a certain radius of each player. Using Humanoid instances
+                        to move the models would make their movement rely on physics, putting unnecessary
+                        load on the server with that many pets.
+                    </p>
+                    <p>
+                        Eventually, I decided to make their movement completely independent of physics.
+                        I wrote my own lightweight library that moves models across the network using math
+                        alone. Its API is simple, configurable, and easy to use. The server simulates
+                        movement, and the client replicates it.
+                    </p>
+                    <p>
+                        In a test with 10,000 pets, streaming averaged 0.657 ms per frame and waypoint
+                        processing averaged 0.131 ms per frame. Roblox's pathfinding averaged 0.724 ms per
+                        frame on a separate worker thread.
+                    </p>
+
+                    <div class="screenshot-grid">
+                        <a href="../tame-a-pet/microprofiler-streaming.png"
+                            aria-label="View full size: Roblox MicroProfiler timings for Movement.Server.Streaming">
+                            <img src="../tame-a-pet/microprofiler-streaming.png" width="1660" height="878" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/microprofiler-waypoints.png"
+                            aria-label="View full size: Roblox MicroProfiler timings for Movement.Path.ProcessWaypoints">
+                            <img src="../tame-a-pet/microprofiler-waypoints.png" width="1660" height="878" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/microprofiler-pathfinding.png"
+                            aria-label="View full size: Roblox MicroProfiler timings for Navigation::computePath">
+                            <img src="../tame-a-pet/microprofiler-pathfinding.png" width="1660" height="734" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>UI</h2>
+                <div class="about-text">
+                    <p>
+                        I created most of the UI assets in Figma, including buttons, panels, frames and custom icons.
+                        For the main icons, I used
+                        <a href="https://builtbybit.com/resources/free-icon-pack.54420/">this icon pack</a>.
+                    </p>
+
+                    <p>
+                        I built the interface layouts directly in Roblox Studio. This lets me make quick adjustments and
+                        test different screen sizes and resolutions without maintaining separate layouts in Figma.
+                    </p>
+
+                    <div class="screenshot-grid">
+                        <a href="../tame-a-pet/14-pets.jpg"
+                            aria-label="View full size: Pet inventory with Wendigo and Queen Bee">
+                            <img src="../tame-a-pet/14-pets.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/05-shop.jpg"
+                            aria-label="View full size: Shop with the Forever Pack and server luck upgrades">
+                            <img src="../tame-a-pet/05-shop.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/01-pet-index.jpg"
+                            aria-label="View full size: Pet index with discovery progress and world filters">
+                            <img src="../tame-a-pet/01-pet-index.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/02-prize-wheel.jpg"
+                            aria-label="View full size: Prize wheel with coin and item rewards">
+                            <img src="../tame-a-pet/02-prize-wheel.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a class="wide" href="../tame-a-pet/notification-badges.png"
+                            aria-label="View full size: Red notification badges from 1 to 9+">
+                            <img src="../tame-a-pet/notification-badges.png" width="1142" height="352" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/button-styles.png"
+                            aria-label="View full size: Flat and glossy buttons in seven colors">
+                            <img src="../tame-a-pet/button-styles.png" width="983" height="585" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/spinner-layers.png"
+                            aria-label="View full size: Prize wheel and its separate shading, pointer and rim layers">
+                            <img src="../tame-a-pet/spinner-layers.png" width="983" height="585" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Modeling</h2>
+                <div class="about-text">
+                    <p>
+                        I used Blender to model assets with complex curves, such as houses, trees and leaderboards. I
+                        also used it for frequently rendered assets that would otherwise require multiple BaseParts.
+                        This reduces the instance count and can help limit draw calls.
+                    </p>
+
+                    <p>
+                        I modeled the pets themselves directly in Roblox Studio. This drastically saves time because it
+                        makes customizing, animating, rigging, and configuring dozens of pets easier and quicker.
+                    </p>
+
+                    <div class="screenshot-grid">
+                        <a href="../tame-a-pet/02-axolotl.jpg" aria-label="View full size: Pink axolotl model">
+                            <img src="../tame-a-pet/02-axolotl.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/04-sunny-valley-common.jpg"
+                            aria-label="View full size: Common pet models from Sunny Valley">
+                            <img src="../tame-a-pet/04-sunny-valley-common.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/05-sunny-valley-rare.jpg"
+                            aria-label="View full size: Rare pet models from Sunny Valley">
+                            <img src="../tame-a-pet/05-sunny-valley-rare.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/06-fangwood-jungle.jpg"
+                            aria-label="View full size: Pet models from Fangwood Jungle">
+                            <img src="../tame-a-pet/06-fangwood-jungle.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/01-sunny-valley-pets.jpg"
+                            aria-label="View full size: Hamster, kiwi, rabbit and chicken in Sunny Valley">
+                            <img src="../tame-a-pet/01-sunny-valley-pets.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/02-willowmere-square.jpg"
+                            aria-label="View full size: Aerial view of Willowmere Square">
+                            <img src="../tame-a-pet/02-willowmere-square.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/07-palmcoast-lagoon.jpg"
+                            aria-label="View full size: Palm trees and bridge across Palmcoast Lagoon">
+                            <img src="../tame-a-pet/07-palmcoast-lagoon.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                        <a href="../tame-a-pet/06-palmcoast-bridge.jpg"
+                            aria-label="View full size: Wooden bridge to Palmcoast Isle">
+                            <img src="../tame-a-pet/06-palmcoast-bridge.jpg" width="1920" height="1035" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>More footage</h2>
+                <div class="about-text">
+                    <p>An advanced overhead dialogue system built with <a href="hypertext.html">HyperText</a>:</p>
+                    <figure class="preview">
+                        <video src="../tame-a-pet/overhead-dialogue.mp4" controls playsinline preload="metadata"
+                            aria-label="Advanced overhead dialogue system">
+                            <a href="../tame-a-pet/overhead-dialogue.mp4">Watch the overhead dialogue demo</a>
+                        </video>
+                    </figure>
+                </div>
+
+                <div>
+                    <p>An inventory system with upgradeable item space:</p>
+                    <figure class="preview">
+                        <video src="../tame-a-pet/inventory.mp4" controls playsinline preload="metadata"
+                            aria-label="Inventory system with upgradeable item space">
+                            <a href="../tame-a-pet/inventory.mp4">Watch the inventory demo</a>
+                        </video>
+                    </figure>
+                </div>
+
+                <div>
+                    <p>Egg hatching:</p>
+                    <figure class="preview">
+                        <video src="../tame-a-pet/egg-hatching.mp4" controls playsinline preload="metadata"
+                            aria-label="Egg hatching">
+                            <a href="../tame-a-pet/egg-hatching.mp4">Watch the egg hatching demo</a>
+                        </video>
+                    </figure>
+                </div>
+
+                <div>
+                    <p>The pet movement system replicating 100 pets simultaneously on the client.</p>
+                    <figure class="preview">
+                        <video src="../tame-a-pet/100-pets-replication.mp4" width="1912" height="1024"
+                            controls playsinline preload="metadata" aria-label="Movement replication for 100 pets">
+                            <a href="../tame-a-pet/100-pets-replication.mp4">Watch the 100 pet replication demo</a>
+                        </video>
+                    </figure>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>&copy; 2026 · Louis Alsters</span>
+        </footer>
+    </div>
+</body>
+
+</html>

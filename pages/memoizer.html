@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="page">
+        <nav>
+            Portfolio
+
+            <div>
+                <a href="../index.html#about">about</a>
+                <a href="../index.html#work">work</a>
+                <a href="../index.html#contact">contact</a>
+                <a href="https://github.com/lopjoss" target="_blank" rel="noopener noreferrer">github ↗</a>
+                <a href="https://devforum.roblox.com/u/lopjoss/summary" target="_blank" rel="noopener noreferrer">
+                    devforum ↗
+                </a>
+            </div>
+        </nav>
+
+        <header>
+            <h1 class="hero-title">Memoizer</h1>
+
+            <div class="small">
+                <a href="https://github.com/lopjoss/Memoizer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+        </header>
+
+        <main>
+            <pre class="code-example"><code>local sizes = Memoizer.new()
+
+local size = sizes:Get({
+    [imageId] = function()
+        return fetchSize(imageId)
+    end,
+})</code></pre>
+
+            <section>
+                <h2>About this project</h2>
+                <div class="about-text">
+                    <p>
+                        Memoizer is a rather small, fully typed memoization library I originally built for
+                        <a href="hypertext.html">HyperText</a>. It lets you save a fetched result and reuse it the next
+                        time you need that same result, without having to fetch it again.
+                    </p>
+
+                    <p>
+                        For example, if several UI elements need the dimensions of the same image, Memoizer can fetch it
+                        once. Requests that come in while the dimensions are being fetched won't fetch it again, but
+                        instead return the fetched dimensions of the first request. Later requests use the cached
+                        dimensions.
+                    </p>
+
+                    <p>
+                        This saves time because you only have to wait for Roblox's servers to retrieve the value once.
+                        Memoizer handles request deduplication automatically.
+                    </p>
+
+                    <p>
+                        The GitHub repository is public. I haven't announced Memoizer yet, but I probably will at some
+                        point.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Why I built this</h2>
+                <div class="about-text">
+                    <p>
+                        While building <a href="hypertext.html">HyperText</a>, I realized I was repeating the same logic
+                        to deduplicate identical fetches. So I decided to build Memoizer to encapsulate that logic and
+                        add more onto it. I wanted Memoizer to be a lightweight and fast memoization library that
+                        supports multi key caching and automatic deduplication of requests, while retaining an
+                        object oriented design.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>&copy; 2026 · Louis Alsters</span>
+        </footer>
+    </div>
+</body>
+</html>

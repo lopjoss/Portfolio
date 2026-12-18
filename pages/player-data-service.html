@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="page">
+        <nav>
+            Portfolio
+
+            <div>
+                <a href="../index.html#about">about</a>
+                <a href="../index.html#work">work</a>
+                <a href="../index.html#contact">contact</a>
+                <a href="https://github.com/lopjoss" target="_blank" rel="noopener noreferrer">github ↗</a>
+                <a href="https://devforum.roblox.com/u/lopjoss/summary" target="_blank" rel="noopener noreferrer">
+                    devforum ↗
+                </a>
+            </div>
+        </nav>
+
+        <header>
+            <h1 class="hero-title">Player Data Service</h1>
+
+            <div class="small">
+                <a href="https://github.com/lopjoss/Player-Data-Service" target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <pre class="code-example"><code>local data = pds.getPlayerDataAsync()
+
+data.coins:Increment(100)</code></pre>
+
+            <section>
+                <h2>About this project</h2>
+                <div class="about-text">
+                    <p>
+                        Player Data Service is an advanced, fully typed player data management library for Roblox. It
+                        features <a href="https://github.com/MadStudioRoblox/ProfileStore">ProfileStore</a> saving,
+                        automatic real time client replication, persistent data operation scheduling, and leaderboards.
+                        It lets you define a player's data in one shared file, from which the server and client can both
+                        manipulate their data.
+                    </p>
+
+                    <p>
+                        My primary goal was to make this library as easy to use as possible, without sacrificing core
+                        features. That's why it does a lot of things automatically, which include saving, loading,
+                        session locking (through
+                        <a href="https://github.com/MadStudioRoblox/ProfileStore">ProfileStore</a>), and more.
+                    </p>
+
+                    <p>
+                        Like <a href="memoizer.html">Memoizer</a>, Player Data Service has a public GitHub repository,
+                        but I haven't announced it yet.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Why I built this</h2>
+                <div class="about-text">
+                    <p>
+                        I used to use <a href="https://github.com/bellaouzo/PlayerState">PlayerState</a>, a similar
+                        library for managing player data in Roblox games. It wasn't typed, so I had to use workarounds
+                        or casts to give player data a type. I didn't mind too much at first.
+                    </p>
+
+                    <p>
+                        I kept using <a href="https://github.com/bellaouzo/PlayerState">PlayerState</a> until later in
+                        the development of <a href="tame-a-pet.html">Tame a Pet</a>. I needed a way to schedule player
+                        data operations, such as adding coins, and make sure they would run even if the player left the
+                        game. <a href="https://github.com/bellaouzo/PlayerState">PlayerState</a> and the other libraries
+                        I looked at didn't support this. I decided to build my own library so I could schedule updates,
+                        keep player data typed and extend the system as the game grew.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>&copy; 2026 · Louis Alsters</span>
+        </footer>
+    </div>
+</body>
+</html>
